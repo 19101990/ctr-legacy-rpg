@@ -12,6 +12,31 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+/* Out of sight until a keyboard user tabs to it, then it drops in at the top left. */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 30;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  padding: 0.55rem 0.9rem;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skip-link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
 /* ---- masthead ---- */
 .mast {
   padding: 1.25rem 0 0;
