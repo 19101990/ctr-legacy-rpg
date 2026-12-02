@@ -23,7 +23,7 @@ export function StoryCard({
   return (
     <article className="story-card">
       <div className="eyebrow">
-        <span>Chapter {section.chapter} · 1648</span>
+        <span>Chapter {section.chapter} · {getChapter(section.chapter).year}</span>
         <span className={`badge source-${section.source}`}>
           {section.source === 'inv'
             ? 'Invented'
