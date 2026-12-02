@@ -41,6 +41,7 @@ import { RulesTab } from './ui/RulesTab'
 import { HouseholdList } from './ui/Household'
 import { UpdatePrompt } from './ui/UpdatePrompt'
 import { AppTabs } from './ui/AppTabs'
+import { nextUnplannedBrother } from './ui/helpers'
 
 function App() {
   const game = useGameStore((store) => store.game)
@@ -97,8 +98,22 @@ function App() {
   const pool = checkDefinition ? checkPool(game, checkDefinition) : null
   const result = game.res
 
+  // A new day of planning starts with the first brother who still needs a plan
+  // (a brother forced to rest already has one).
+  const planningDay = game.mode === 'plan' ? `${game.ch}|${game.day}` : null
+  const [lastPlanningDay, setLastPlanningDay] = useState(planningDay)
+  if (planningDay !== lastPlanningDay) {
+    setLastPlanningDay(planningDay)
+    const first = planningDay ? nextUnplannedBrother(game.plans) : null
+    if (first) setSelectedBrother(first)
+  }
+
   function chooseAction(actionId: string) {
-    setGame(setPlan(game, selectedBrother, actionId, allActions))
+    const next = setPlan(game, selectedBrother, actionId, allActions)
+    setGame(next)
+    // Hand the planning straight on to the next brother without a plan.
+    const following = nextUnplannedBrother(next.plans, selectedBrother)
+    if (following) setSelectedBrother(following)
   }
 
   function chooseStory(index: number) {

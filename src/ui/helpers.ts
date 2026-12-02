@@ -2,7 +2,36 @@ import type { Cost, SectionContent } from '../engine/content'
 import { currentCheckDefinition } from '../engine/flow'
 import { actions as allActions } from '../engine/chapters'
 import { rivalBonus, tgt } from '../engine/rules'
-import type { GameState } from '../engine/types'
+import { BROTHER_IDS } from '../engine/types'
+import type { BrotherId, GameState } from '../engine/types'
+
+/**
+ * The next brother, in brother order after `after` and wrapping round, who has
+ * no plan yet. Without `after` the search starts with the first brother.
+ * Null when every brother has a plan.
+ */
+export function nextUnplannedBrother(
+  plans: GameState['plans'],
+  after?: BrotherId,
+): BrotherId | null {
+  const start = after === undefined ? 0 : BROTHER_IDS.indexOf(after) + 1
+  for (let step = 0; step < BROTHER_IDS.length; step++) {
+    const brother = BROTHER_IDS[(start + step) % BROTHER_IDS.length]
+    if (!plans[brother]) return brother
+  }
+  return null
+}
+
+/** Where the brother's plan for today takes him, if he has one. */
+export function plannedLocation(
+  plans: GameState['plans'],
+  brother: BrotherId,
+): string | undefined {
+  const planned = plans[brother]
+  return planned === undefined
+    ? undefined
+    : allActions.find((action) => action.id === planned)?.location
+}
 
 export const COST_LABELS: Record<keyof Cost, string> = {
   korn: 'Stores',

@@ -603,25 +603,127 @@ button:disabled {
   white-space: nowrap;
 }
 
+/* The work list wears the colour of the brother it is being chosen for. */
+.work-area {
+  border: 1px solid color-mix(in srgb, var(--brother-color) 35%, var(--line));
+  border-top: 4px solid var(--brother-color);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--brother-color) 6%, var(--bg));
+  padding: 0.75rem 0.9rem 0.9rem;
+}
+
+.work-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.75rem;
+}
+
+.work-name {
+  color: var(--brother-color);
+}
+
 .location-list {
   display: grid;
-  gap: 1.1rem;
+  gap: 0.5rem;
 }
 
-.location-heading h4 {
+.location-group {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.location-group.open {
+  border-color: color-mix(in srgb, var(--brother-color) 45%, var(--line));
+}
+
+.location-heading {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: inherit;
+  font-weight: inherit;
 }
 
-.location-heading p {
-  margin: 0.15rem 0 0.5rem;
+.location-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  padding: 0.6rem 0.75rem;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.location-toggle:hover {
+  background: color-mix(in srgb, var(--brother-color) 8%, var(--surface));
+}
+
+.location-chevron {
+  flex: none;
+  width: 1rem;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+
+.location-group.open .location-chevron {
+  transform: rotate(90deg);
+}
+
+.location-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.location-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.location-description {
   color: var(--muted);
   font-size: 0.82rem;
+}
+
+.location-meta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.location-count {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.plan-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.plan-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--brother-color);
 }
 
 .action-list {
   display: grid;
   gap: 8px;
+  padding: 0 0.75rem 0.75rem;
 }
 
 .action-card {
@@ -640,11 +742,12 @@ button:disabled {
 
 .action-card:hover:not(:disabled) {
   border-color: var(--brother-color);
-  background: var(--tint-good);
+  background: color-mix(in srgb, var(--brother-color) 7%, var(--surface));
 }
 
 .action-card.selected {
   border-color: var(--brother-color);
+  background: color-mix(in srgb, var(--brother-color) 10%, var(--surface));
   box-shadow: inset 0 0 0 1px var(--brother-color);
 }
 
@@ -665,8 +768,22 @@ button:disabled {
   line-height: 1.4;
 }
 
+.action-footline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.action-others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
 .action-selection {
-  align-self: end;
+  margin-left: auto;
   color: var(--brother-color);
   font-family: var(--mono);
   font-size: 0.68rem;
@@ -1278,9 +1395,23 @@ ul.cell-list > li.complete {
   line-height: 1.6;
 }
 
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rolled {
     animation: none;
+  }
+
+  .location-chevron {
+    transition: none;
   }
 }
 
