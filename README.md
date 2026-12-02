@@ -47,11 +47,12 @@ This repository is the rewrite. It was ported one chapter at a time, and each pu
 ## Testing
 
 - **Unit tests (Vitest)** for the rules, checks and contests, growth, saving, the content registry and each chapter's day flow.
-- **GitHub Actions** runs lint, the tests and the build on every pull request.
+- **Browser tests (Playwright)** play the production build in Chromium, on a desktop and a phone-sized screen: planning the first day and playing it to day two, picking the game up after a reload, a save that can't be used, "New game" asking first, and the game played with the keyboard. The dice are seeded, so a run plays out the same way every time.
+- **GitHub Actions** runs lint, the unit tests, the build and the browser tests on every pull request.
 
 ## Built with
 
-React 19 and TypeScript · Vite · Zustand · `vite-plugin-pwa` · Vitest.
+React 19 and TypeScript · Vite · Zustand · `vite-plugin-pwa` · Vitest and Playwright.
 
 ## Run it locally
 
@@ -61,13 +62,15 @@ npm run dev
 ```
 
 ```bash
-npm test         # unit tests
-npm run lint     # ESLint
-npm run build    # type check and production build
+npm test                          # unit tests
+npm run lint                      # ESLint
+npm run build                     # type check and production build
+npx playwright install chromium   # once
+npm run test:e2e                  # browser tests
 ```
 
 ## Known limitations
 
 - The game is saved in one browser only. There is no export, and clearing the site data starts a new game.
 - English only.
-- There are no browser tests yet. The screens are tested by hand.
+- The browser tests cover the first day, saving and the keyboard. Later chapters are covered by the unit tests only.

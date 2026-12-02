@@ -47,8 +47,10 @@ function App() {
   const game = useGameStore((store) => store.game)
   const setGame = useGameStore((store) => store.setGame)
   const restart = useGameStore((store) => store.restart)
-  const [selectedBrother, setSelectedBrother] =
-    useState<BrotherId>('andreas')
+  // A game resumed mid-planning picks up with the first brother still to plan.
+  const [selectedBrother, setSelectedBrother] = useState<BrotherId>(
+    () => nextUnplannedBrother(game.plans) ?? 'andreas',
+  )
   const [activeTab, setActiveTab] = useState<AppTab>('story')
 
   const mainRef = useRef<HTMLDivElement>(null)

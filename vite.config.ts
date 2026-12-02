@@ -1,12 +1,17 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { configDefaults } from 'vitest/config'
 
 // The colour of the night sky in the icon: it frames the installed window and splash screen.
 const themeColor = '#14213d'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // The browser tests in e2e/ belong to Playwright, not Vitest.
+  test: {
+    exclude: [...configDefaults.exclude, 'e2e/**'],
+  },
   plugins: [
     react(),
     VitePWA({
